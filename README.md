@@ -2,11 +2,11 @@
 
 Calibre 元数据源插件：从 [nhentai.net](https://nhentai.net) 官方 API v2 下载元数据与封面。
 
-架构与设置项参考 [Ehentai_metadata](https://github.com/nonpricklycactus/Ehentai_metadata)；nhentai 搜索。
+架构与设置项参考 [Ehentai_metadata](https://github.com/nonpricklycactus/Ehentai_metadata) 。
 
 ## 安装
 
-1. 将本目录下所有 `.py` 文件打包为 zip（zip 根目录即为插件文件，不要多套一层文件夹）
+1. 下载最新 Release 的 zip 文件。
 2. Calibre → 首选项 → 插件 → 从文件加载插件 → 选择 zip
 3. 重启 Calibre
 
@@ -17,7 +17,7 @@ Calibre 元数据源插件：从 [nhentai.net](https://nhentai.net) 官方 API v
 | **nhentai API Key** | 在 [账户 API Keys](https://nhentai.net/user/settings#apikeys) 生成，必填 |
 | **标签翻译为中文** | 从 GitHub EhTagTranslation 拉取翻译，本地缓存 24h |
 | **移除女性标签前缀** | 中译后去掉 tags 中的 `女性:` 前缀（需开启标签翻译） |
-| **使用代理 / 代理 URL** | 大陆访问时可能需要 |
+| **使用代理 / 代理 URL** | 直连有问题时可能需要 |
 
 ## 使用
 
