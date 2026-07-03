@@ -91,6 +91,18 @@ def query_has_cjk(query: str) -> bool:
     return False
 
 
+def clean_search_query(query: str, strip_terms: str = '') -> str:
+    """按配置清洗搜索词。"""
+    original = (query or '').strip()
+    cleaned = original
+    for term in (strip_terms or '').split(','):
+        term = term.strip()
+        if term:
+            cleaned = cleaned.replace(term, '')
+    cleaned = cleaned.strip()
+    return cleaned or original
+
+
 def gallery_has_japanese(gallery: GalleryDetail) -> bool:
     """判断图库是否包含日语 language 标签。"""
     return 'japanese' in get_tags_by_type(gallery, 'language')
@@ -235,7 +247,7 @@ class Nhentai(Source):
 
     name = 'nhentai Galleries'
     author = 'originalMemory'
-    version = (1, 0, 0)
+    version = (1, 1, 0)
     minimum_calibre_version = (9, 0, 0)
     description = _('从 nhentai.net 下载元数据与封面（官方 API v2）')
 
@@ -258,6 +270,9 @@ class Nhentai(Source):
         Option('strip_female_tag_prefix', 'bool', False,
                _('移除女性标签前缀'),
                _('中译后去掉 tags 里「女性:」前缀，仅保留译名（需开启标签翻译）')),
+        Option('search_strip_terms', 'string', '',
+               _('搜索删除词'),
+               _('搜索前删除这些文本，英文逗号分隔，例如：黑白版,全彩版')),
         Option('use_proxy', 'bool', False,
                _('使用代理'),
                _('为所有请求启用代理')),
@@ -353,7 +368,10 @@ class Nhentai(Source):
         identifiers = identifiers or {}
         current_title = title or ''
         current_authors = list(authors) if authors else []
-        query_is_english = not query_has_cjk(current_title)
+        search_query = clean_search_query(
+            current_title, self.prefs.get('search_strip_terms') or '',
+        )
+        query_is_english = not query_has_cjk(search_query)
 
         client = self._get_client(log)
         if client is None:
@@ -379,9 +397,9 @@ class Nhentai(Source):
             except (ValueError, TypeError) as exc:
                 log.error(f'无效的 nhentai identifier: {gallery_id} ({exc})')
                 return
-        elif current_title:
+        elif search_query:
             matched_galleries = self._resolve_galleries(
-                client, current_title, log, proxy=proxy, timeout=timeout, abort=abort,
+                client, search_query, log, proxy=proxy, timeout=timeout, abort=abort,
             )
         else:
             log.error('缺少足够信息：请提供书名或 nhentai identifier/URL')

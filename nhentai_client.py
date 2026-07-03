@@ -39,7 +39,7 @@ class NhentaiClient:
     """nhentai 官方 API v2 客户端。"""
 
     BASE_URL = 'https://nhentai.net'
-    DEFAULT_USER_AGENT = 'Calibre-nhentai-metadata/1.0'
+    DEFAULT_USER_AGENT = 'Calibre-nhentai-metadata/1.1'
 
     def __init__(self, api_key: str, net, log=None):
         self.api_key = api_key
